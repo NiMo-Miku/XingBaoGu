@@ -1,0 +1,180 @@
+package com.xingbaogu.core.model
+
+import com.xingbaogu.core.model.enums.BillType
+
+@ConsistentCopyVisibility
+public data class Bill private constructor(
+    public val id: Long,
+    public val bookId: Long,
+    public val type: BillType,
+    public val amount: Double,
+    public val assetId: Long,
+    public val paymentParts: Map<Long, Double>,
+    public val parentCategoryId: Long,
+    public val childCategoryId: Long?,
+    public val time: Long,
+    public val remark: String?,
+    private val tagIdsSnapshot: SnapshotList<Long>,
+    public val imagePath: String?,
+    public val currencyInfo: String?,
+    public val currencyAmount: Double?,
+    public val currencyRate: Double?,
+    public val excludeFromBudget: Boolean,
+    public val excludeFromTotal: Boolean,
+    public val reimbursable: Boolean,
+    public val reimbursed: Boolean,
+    public val reimbursementAmount: Double?,
+    public val reimbursementAssetId: Long?,
+    public val reimbursementBillId: Long?,
+    public val reimbursedAt: Long?,
+    /** 支出账单的累计已退款金额；未退款为 null。退款后净支出 = amount - refundAmount。 */
+    public val refundAmount: Double?,
+    /** 退款入账账单所对应的原支出账单 id；仅退款入账账单持有。 */
+    public val refundSourceBillId: Long?,
+    public val poiAddress: String?,
+    public val createTime: Long,
+    public val updateTime: Long,
+    public val legacyBillId: Int?,
+) {
+    public constructor(
+        id: Long = 0L,
+        bookId: Long,
+        type: BillType,
+        amount: Double,
+        assetId: Long,
+        parentCategoryId: Long,
+        childCategoryId: Long?,
+        time: Long,
+        remark: String? = null,
+        tagIds: List<Long> = emptyList(),
+        imagePath: String? = null,
+        currencyInfo: String? = null,
+        currencyAmount: Double? = null,
+        currencyRate: Double? = null,
+        excludeFromBudget: Boolean = false,
+        excludeFromTotal: Boolean = false,
+        reimbursable: Boolean = false,
+        reimbursed: Boolean = false,
+        reimbursementAmount: Double? = null,
+        reimbursementAssetId: Long? = null,
+        reimbursementBillId: Long? = null,
+        reimbursedAt: Long? = null,
+        refundAmount: Double? = null,
+        refundSourceBillId: Long? = null,
+        poiAddress: String? = null,
+        createTime: Long,
+        updateTime: Long,
+        legacyBillId: Int? = null,
+        paymentParts: Map<Long, Double> = emptyMap(),
+    ) : this(
+        id = id,
+        bookId = bookId,
+        type = type,
+        amount = amount,
+        assetId = assetId,
+        paymentParts = java.util.Collections.unmodifiableMap(java.util.LinkedHashMap(paymentParts)),
+        parentCategoryId = parentCategoryId,
+        childCategoryId = childCategoryId,
+        time = time,
+        remark = remark,
+        tagIdsSnapshot = SnapshotList(tagIds),
+        imagePath = imagePath,
+        currencyInfo = currencyInfo,
+        currencyAmount = currencyAmount,
+        currencyRate = currencyRate,
+        excludeFromBudget = excludeFromBudget,
+        excludeFromTotal = excludeFromTotal,
+        reimbursable = reimbursable,
+        reimbursed = reimbursed,
+        reimbursementAmount = reimbursementAmount,
+        reimbursementAssetId = reimbursementAssetId,
+        reimbursementBillId = reimbursementBillId,
+        reimbursedAt = reimbursedAt,
+        refundAmount = refundAmount,
+        refundSourceBillId = refundSourceBillId,
+        poiAddress = poiAddress,
+        createTime = createTime,
+        updateTime = updateTime,
+        legacyBillId = legacyBillId,
+    )
+
+    public val tagIds: List<Long> get() = tagIdsSnapshot
+
+    init {
+        requireFinite("amount", amount)
+        requireFinite("currencyAmount", currencyAmount)
+        requireFinite("currencyRate", currencyRate)
+        requireFinite("refundAmount", refundAmount)
+    }
+
+    public fun copy(
+        id: Long = this.id,
+        bookId: Long = this.bookId,
+        type: BillType = this.type,
+        amount: Double = this.amount,
+        assetId: Long = this.assetId,
+        parentCategoryId: Long = this.parentCategoryId,
+        childCategoryId: Long? = this.childCategoryId,
+        time: Long = this.time,
+        remark: String? = this.remark,
+        tagIds: List<Long> = this.tagIds,
+        imagePath: String? = this.imagePath,
+        currencyInfo: String? = this.currencyInfo,
+        currencyAmount: Double? = this.currencyAmount,
+        currencyRate: Double? = this.currencyRate,
+        excludeFromBudget: Boolean = this.excludeFromBudget,
+        excludeFromTotal: Boolean = this.excludeFromTotal,
+        reimbursable: Boolean = this.reimbursable,
+        reimbursed: Boolean = this.reimbursed,
+        reimbursementAmount: Double? = this.reimbursementAmount,
+        reimbursementAssetId: Long? = this.reimbursementAssetId,
+        reimbursementBillId: Long? = this.reimbursementBillId,
+        reimbursedAt: Long? = this.reimbursedAt,
+        refundAmount: Double? = this.refundAmount,
+        refundSourceBillId: Long? = this.refundSourceBillId,
+        poiAddress: String? = this.poiAddress,
+        createTime: Long = this.createTime,
+        updateTime: Long = this.updateTime,
+        legacyBillId: Int? = this.legacyBillId,
+        paymentParts: Map<Long, Double> = this.paymentParts,
+    ): Bill = Bill(
+        id = id,
+        bookId = bookId,
+        type = type,
+        amount = amount,
+        assetId = assetId,
+        paymentParts = paymentParts,
+        parentCategoryId = parentCategoryId,
+        childCategoryId = childCategoryId,
+        time = time,
+        remark = remark,
+        tagIds = tagIds,
+        imagePath = imagePath,
+        currencyInfo = currencyInfo,
+        currencyAmount = currencyAmount,
+        currencyRate = currencyRate,
+        excludeFromBudget = excludeFromBudget,
+        excludeFromTotal = excludeFromTotal,
+        reimbursable = reimbursable,
+        reimbursed = reimbursed,
+        reimbursementAmount = reimbursementAmount,
+        reimbursementAssetId = reimbursementAssetId,
+        reimbursementBillId = reimbursementBillId,
+        reimbursedAt = reimbursedAt,
+        refundAmount = refundAmount,
+        refundSourceBillId = refundSourceBillId,
+        poiAddress = poiAddress,
+        createTime = createTime,
+        updateTime = updateTime,
+        legacyBillId = legacyBillId,
+    )
+}
+
+/** Owns its backing storage and exposes only the read operations of List. */
+internal class SnapshotList<T>(source: List<T>) : AbstractList<T>() {
+    private val elements: List<T> = source.toList()
+
+    override val size: Int get() = elements.size
+
+    override fun get(index: Int): T = elements[index]
+}

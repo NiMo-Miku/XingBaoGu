@@ -1,0 +1,77 @@
+# --- Android / Gradle ---
+*.iml
+.gradle/
+.kotlin/
+/local.properties
+/.idea/
+.DS_Store
+/build
+build/
+/captures
+.externalNativeBuild
+.cxx
+
+# --- Build outputs ---
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+# 必须带前导斜杠：裸 release/ 会命中 core/database/src/release 源码集
+/release/
+
+# --- Keystore / signing ---
+*.jks
+*.keystore
+!debug.keystore
+keystore.properties
+
+# --- 本机专用文档：含签名口令或第三方分析，不进入公开仓库 ---
+/AA采集嵌入方案报告.md
+
+# --- 开发文档只留在本机：设计文档、导航地图与同步记录 ---
+/docs/
+/backend-map.md
+/app/src/main/kotlin/com/xingbaogu/ui/uimap.md
+/app/src/main/kotlin/com/xingbaogu/ui/uimaterial3/uimap.md
+/升级同步.md
+
+# --- 不参与构建的归档源码与设计源件 ---
+/app/src/main/kotlin/com/xingbaogu/ui/uicrt/
+/图标/
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Temp ---
+*.tmp
+*.bak
+*.swp
+*~
+
+# --- Python (原项目脚本) ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- 原项目产物不入库 ---
+# 注意：原项目产物实际放在仓库外的 ../原项目内容/，
+# 这里只做兜底，且必须限定路径，否则会屏蔽各模块的 src/ 源码目录。
+原项目产物/
+/原项目内容/
+
+# --- OS ---
+Thumbs.db
+desktop.ini
+
+# --- 本地预览/测试产物（截图、APK、dump，不入库）---
+/preview/
+/.shots/
+
+# 个人测试流水仅用于本地 Debug 构建
+/app/src/debug/assets/default-test-bills.csv

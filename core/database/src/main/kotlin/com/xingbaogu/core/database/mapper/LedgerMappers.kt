@@ -1,0 +1,101 @@
+package com.xingbaogu.core.database.mapper
+
+import com.xingbaogu.core.database.entity.BillEntity
+import com.xingbaogu.core.database.entity.TransferEntity
+import com.xingbaogu.core.model.Bill
+import com.xingbaogu.core.model.Transfer
+import com.xingbaogu.core.model.enums.BillType
+
+internal fun BillEntity.toModel(): Bill = Bill(
+    id = id,
+    bookId = bookId,
+    type = BillType.fromCode(type),
+    amount = amount,
+    assetId = assetId,
+    paymentParts = paymentParts,
+    parentCategoryId = parentCategoryId,
+    childCategoryId = childCategoryId,
+    time = time,
+    remark = remark,
+    tagIds = tagIds,
+    imagePath = imagePath,
+    currencyInfo = currencyInfo,
+    currencyAmount = currencyAmount,
+    currencyRate = currencyRate,
+    excludeFromBudget = excludeFromBudget,
+    excludeFromTotal = excludeFromTotal,
+    reimbursable = reimbursable,
+    reimbursed = reimbursed,
+    reimbursementAmount = reimbursementAmount,
+    reimbursementAssetId = reimbursementAssetId,
+    reimbursementBillId = reimbursementBillId,
+    reimbursedAt = reimbursedAt,
+    refundAmount = refundAmount,
+    refundSourceBillId = refundSourceBillId,
+    poiAddress = poiAddress,
+    createTime = createTime,
+    updateTime = updateTime,
+    legacyBillId = legacyBillId,
+)
+
+internal fun Bill.toEntity(): BillEntity = BillEntity(
+    id = id,
+    bookId = bookId,
+    type = type.code,
+    amount = amount,
+    assetId = assetId,
+    paymentParts = paymentParts,
+    parentCategoryId = parentCategoryId,
+    childCategoryId = childCategoryId,
+    time = time,
+    remark = remark,
+    tagIds = tagIds,
+    imagePath = imagePath,
+    currencyInfo = currencyInfo,
+    currencyAmount = currencyAmount,
+    currencyRate = currencyRate,
+    excludeFromBudget = excludeFromBudget,
+    excludeFromTotal = excludeFromTotal,
+    reimbursable = reimbursable,
+    reimbursed = reimbursed,
+    reimbursementAmount = reimbursementAmount,
+    reimbursementAssetId = reimbursementAssetId,
+    reimbursementBillId = reimbursementBillId,
+    reimbursedAt = reimbursedAt,
+    refundAmount = refundAmount,
+    refundSourceBillId = refundSourceBillId,
+    poiAddress = poiAddress,
+    createTime = createTime,
+    updateTime = updateTime,
+    legacyBillId = legacyBillId,
+)
+
+internal fun TransferEntity.toModel(): Transfer = Transfer(
+    id = id,
+    bookId = bookId,
+    fromAssetId = fromAssetId,
+    toAssetId = toAssetId,
+    fromAmount = fromAmount,
+    toAmount = toAmount,
+    serviceCharge = serviceCharge,
+    time = time,
+    remark = remark,
+    tagIds = tagIds,
+    createTime = createTime,
+    updateTime = updateTime,
+)
+
+internal fun Transfer.toEntity(): TransferEntity = TransferEntity(
+    id = id,
+    bookId = bookId,
+    fromAssetId = fromAssetId,
+    toAssetId = toAssetId,
+    fromAmount = fromAmount,
+    toAmount = toAmount,
+    serviceCharge = serviceCharge,
+    time = time,
+    remark = remark,
+    tagIds = tagIds,
+    createTime = createTime,
+    updateTime = updateTime,
+)

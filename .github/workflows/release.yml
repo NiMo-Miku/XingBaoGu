@@ -38,7 +38,10 @@ jobs:
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
+      # 默认会装的 tools 包已从 SDK 仓库下架，这里只要命令行工具，平台包在下一步装。
       - uses: android-actions/setup-android@v3
+        with:
+          packages: ""
 
       - name: Install Android platforms
         run: |
